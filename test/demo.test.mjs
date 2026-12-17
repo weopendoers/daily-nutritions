@@ -1,30 +1,42 @@
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import test from "node:test";
-import { exampleDate, exampleEstimate, sampleMeals } from "../web/fixtures.mjs";
-import { charts } from "../web/shared/charts.mjs";
+import { makeDemoJournal } from "../web/demo-api.mjs";
 import { total } from "../web/shared/ui.mjs";
 
-test("fictional meals are resettable and drive the shared charts", () => {
-  const first = sampleMeals();
-  const today = first.filter((entry) => entry.local.startsWith(exampleDate));
-  assert.equal(today.length, 3);
-  assert.equal(total(today, "kcal"), 1470);
-  assert.match(charts(first, exampleDate, 7, "kcal"), /Days logged/);
-  first[0].nutrients.kcal = 1;
-  assert.equal(sampleMeals()[0].nutrients.kcal, 320);
-  assert.equal(exampleEstimate().nutrients.kcal, 190);
+test("all five views start with fictional inputs, and edits stay in the demo instance", async () => {
+  const day = "2026-01-08";
+  const api = makeDemoJournal(day);
+  const browse = (view) => api(`state?view=${view}&day=${day}&range=7`);
+  const initial = await browse("daily");
+  assert.equal(initial.entries.filter((meal) => meal.local.startsWith(day)).length, 3);
+  assert.equal(total(initial.entries.filter((meal) => meal.local.startsWith(day)), "kcal"), 1470);
+  assert.match((await browse("trends")).chart, /Days logged/);
+  assert.equal((await browse("summaries")).summaries.length, 5);
+  assert.equal((await api("log?q=lentil")).entries[0].name, "Lentil soup");
+  const estimate = await api("photo", new FormData());
+  assert.equal(estimate.nutrients.kcal, 190);
+  await api("goal", { note: "A fictional trial goal" });
+  assert.equal((await browse("goal")).goalNote, "A fictional trial goal");
+  assert.notEqual((await makeDemoJournal(day)("state")).goalNote, "A fictional trial goal");
+  await assert.rejects(api("backup"), /unavailable/);
 });
 
-test("the published web root contains only named static demo assets", () => {
+test("the public front-end contains only named assets and no transport to the private app", () => {
   const web = new URL("../web/", import.meta.url);
-  assert.deepEqual(readdirSync(web).sort(), ["demo.css", "demo.mjs", "fixtures.mjs", "index.html", "shared"]);
+  assert.deepEqual(readdirSync(web).sort(), ["demo-api.mjs", "fixtures.mjs", "index.html", "shared"]);
   const shared = new URL("shared/", web);
   assert.deepEqual(readdirSync(shared).sort(), [
-    "brand.svg", "charts.mjs", "daily-review.mjs", "harvest.svg", "icons.svg",
-    "lucide-license.txt", "nutrient-guide.mjs", "nutrients.mjs", "style.css", "ui.mjs",
+    "app.mjs", "brand.svg", "charts.mjs", "daily-review.mjs", "draft.mjs", "harvest.svg",
+    "health-summaries.mjs", "icons.svg", "lucide-license.txt", "nutrient-guide.mjs",
+    "nutrients.mjs", "photo-limits.mjs", "style.css", "ui.mjs",
   ]);
   const html = readFileSync(new URL("index.html", web), "utf8");
-  assert.match(html, /connect-src 'none'; form-action 'none'/);
-  assert.doesNotMatch(readFileSync(new URL("demo.mjs", web), "utf8"), /fetch\(|localStorage|indexedDB|serviceWorker|\/api\//);
+  assert.match(html, /connect-src 'none'; form-action 'none'; worker-src 'none'/);
+  const js = ["demo-api.mjs", "shared/app.mjs", "shared/draft.mjs", "shared/health-summaries.mjs"]
+    .map((file) => readFileSync(new URL(file, web), "utf8")).join("\n");
+  for (const label of ["Overview", "Food log", "Trends", "Health summaries", "Goal"]) {
+    assert.ok(js.includes(label));
+  }
+  assert.doesNotMatch(js, /fetch\(|localStorage|indexedDB|serviceWorker|\/api\//);
 });
