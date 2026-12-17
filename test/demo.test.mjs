@@ -14,7 +14,9 @@ test("all five views start with fictional inputs, and edits stay in the demo ins
   assert.match((await browse("trends")).chart, /Days logged/);
   assert.equal((await browse("summaries")).summaries.length, 5);
   assert.equal((await api("log?q=lentil")).entries[0].name, "Lentil soup");
-  const estimate = await api("photo", new FormData());
+  const meal = new FormData();
+  meal.set("description", "A medium apple with peanut butter");
+  const estimate = await api("photo", meal);
   assert.equal(estimate.nutrients.kcal, 190);
   await api("goal", { note: "A fictional trial goal" });
   assert.equal((await browse("goal")).goalNote, "A fictional trial goal");
@@ -39,4 +41,34 @@ test("the public front-end contains only named assets and no transport to the pr
     assert.ok(js.includes(label));
   }
   assert.doesNotMatch(js, /fetch\(|localStorage|indexedDB|serviceWorker|\/api\//);
+});
+
+test("90 days, three pages, matching presets and no fabricated fallback", async () => {
+  const { examples, sampleMeals } = await import("../web/fixtures.mjs");
+  const api = makeDemoJournal("2026-01-08");
+  const rows = sampleMeals("2026-01-08");
+  assert.equal(new Set(rows.map(e=>e.local.slice(0,10))).size, 90);
+  assert.equal(rows[0].local.slice(0,10), "2025-10-11");
+  const ids = new Set();
+  let before = "";
+  for(let i=0; i<3; i++) {
+    const page = await api("log?before="+before);
+    page.entries.forEach(e=>ids.add(e.id));
+    before = page.before;
+  }
+  assert.equal(before, null);
+  assert.equal(ids.size, rows.length);
+  assert.equal(examples.length,18);
+  const form = new FormData();
+  for (const example of examples) {
+    form.set("description",example.notes);
+    assert.equal((await api("photo",form)).name,example.name);
+  }
+  form.set("description","A bowl of oats with blueberries and pumpkin seeds.");
+  assert.equal((await api("photo",form)).name,"Blueberry oats");
+  form.set("description","Unlisted item");
+  await assert.rejects(api("photo",form),/Choose a sample/);
+  await assert.rejects(api("photo",new FormData()),/cannot analyze photos/);
+  const daily = (await api("state?view=summaries")).summaries[0].report;
+  assert.equal(daily.meals,rows.filter(e=>e.local.startsWith("2026-01-07")).length);
 });

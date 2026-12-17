@@ -73,6 +73,10 @@ function publicApp(app) {
   app = replace(app, "Text draft saved on this device.", "Text draft saved in this tab.");
   app = replace(app, "'Connection lost'", "'Demo could not refresh'");
   app = replace(app, "['CloudCheck','Synced']", "['CloudCheck','Demo']");
+  app = replace(app, "function photoDialog(files=", "import { examples } from '../fixtures.mjs'\nfunction photoDialog(files=");
+  app = replace(app, "  <label class=\"meal-description\">Meal description", "  <select aria-label=\"Try a sample meal\" style=\"max-width:100%\"><option value=\"\">Try a sample meal\u2026</option>${examples.map(item=>`<option value=\"${esc(item.notes)}\">${esc(item.name)}</option>`).join('')}</select>\n  <label class=\"meal-description\">Meal description");
+  app = replace(app, "  const notes=form.elements.description", "  const notes=form.elements.description\n  const samples=form.querySelector('select')\n  samples.onchange=()=>{\n    if(!samples.value)return\n    notes.value=samples.value\n    samples.value=''\n    notes.dispatchEvent(new Event('input'))\n    notes.focus()\n  }");
+  app = replace(app, "Describe the meal, add up to ${maxPhotos} photos, or do both. Analyze returns a fictional estimate in this demo. Text and photos stay in this tab.", "Try a sample or type a food. Analyze matches keywords to a fictional preset. Photos stay in this tab and are not analyzed.");
   return app;
 }
 
