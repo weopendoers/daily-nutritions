@@ -37,12 +37,18 @@ test("the public front-end contains only named assets and no transport to the pr
   assert.match(html, /connect-src 'none'; form-action 'none'; worker-src 'none'/);
   const js = ["demo-api.mjs", "shared/app.mjs", "shared/draft.mjs", "shared/health-summaries.mjs"]
     .map((file) => readFileSync(new URL(file, web), "utf8")).join("\n");
-  for (const label of ["Overview", "Food log", "Trends", "Health summaries", "Goal"]) {
+  for (const label of ["Overview", "Food log", "Trends", "Yummary", "Goal"]) {
     assert.ok(js.includes(label));
   }
   assert.doesNotMatch(js, /fetch\(|localStorage|indexedDB|serviceWorker|\/api\//);
-  assert.match(js, /href="#daily"><img src="\.\/shared\/brand\.svg" alt="">Daily Nutritions<\/a>/);
-  assert.match(js, /href="https:\/\/weopendoers\.org\/" target="_blank" rel="noopener noreferrer"[^>]*><img src="\.\/shared\/opendoers\.svg"[^>]*>by OpenDoers<\/a>/);
+  assert.ok(js.includes('href="#daily" aria-label="Menumoir"'));
+  assert.ok(js.includes('href="https://weopendoers.org/" target="_blank" rel="noopener noreferrer"'));
+  assert.ok(js.includes('src="./shared/opendoers.svg"'));
+  for (const id of ["Menumoir", "MenumoirName", "ByOpenDoers", "Yummary"]) {
+    assert.ok(readFileSync(new URL("shared/icons.svg", web), "utf8").includes('id="' + id + '"'));
+  }
+  assert.ok(js.includes("Yummary archive") && js.includes("Yummary schedule"));
+  assert.doesNotMatch(js, /Daily Nutritions|workers[.]dev|jaaack-wang|localhost/);
 });
 
 test("90 days, three pages, matching presets and no fabricated fallback", async () => {

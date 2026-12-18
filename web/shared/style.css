@@ -16,11 +16,14 @@ header:empty{display:none}
 .wrap,main{width:min(1136px,91%);margin:auto}
 .wrap,.heading,.caption,.footer{justify-content:space-between}
 .wrap{height:78px;display:grid;grid-template-columns:auto 1fr auto;column-gap:clamp(12px,1.6vw,26px)}
-.brand{--fruit:40px;position:relative;width:fit-content;padding-left:calc(var(--fruit) + 8px);font:700 25px/1.15 Georgia,serif;letter-spacing:-1.1px;white-space:nowrap}
-.brand a:first-child img{position:absolute;left:0;top:50%;transform:translateY(-50%);width:var(--fruit)}
-.brand .credit{position:relative;width:fit-content;gap:4px;margin-top:2px;font:600 11px/1.3 system-ui,sans-serif;letter-spacing:0;color:#176642}
-.brand .credit::after{content:"";position:absolute;inset:-2px 0 auto;min-height:24px}
-.brand .credit:hover{text-decoration:underline;text-underline-offset:2px}
+/* Menumoir B. The credit starts 27px from the top, or 23px on phones. */
+.brand{--mark:40px;--name:124px;--row:24px;position:relative;width:fit-content;padding-left:calc(var(--mark) + 8px);height:var(--mark)}
+.brand svg,.draft-title svg{stroke:none}
+.brand a:first-child{height:var(--row);align-items:flex-start;padding-top:1px}
+.brand .bowl{position:absolute;left:0;top:50%;transform:translateY(-50%);width:var(--mark);height:var(--mark)}
+.brand .wordmark{width:var(--name);height:calc(var(--name) * 154 / 981)}
+.brand .credit{width:fit-content;gap:4px;height:24px;align-items:flex-start;padding-top:3px}
+.brand .credit:hover svg{border-bottom:1px solid #176642;box-sizing:content-box}
 .brand a:focus-visible{outline:2px solid #176642;outline-offset:1px}
 nav{gap:8px;justify-content:center}
 nav a{padding:10px clamp(6px,.85vw,14px);gap:8px;font-size:14px;font-weight:500;border-radius:24px;color:#626e65;white-space:nowrap}
@@ -195,9 +198,10 @@ details[open] summary svg{transform:rotate(180deg)}
 .daily-review li p{margin:4px 0 0}
 .daily-review .foot{margin-bottom:0}
 .review-goal{margin:6px 0;overflow-wrap:anywhere}
-.nav-short{display:none}
-.summaries-heading,.summary-cards{max-width:760px}
+.review-reports{width:fit-content;gap:5px;margin-top:12px;min-height:28px}
+.summaries-heading,.summary-cards{max-width:760px;margin-inline:auto}
 .summary-tools{display:flex;flex-wrap:wrap;gap:10px 16px}
+.summary-tools button{gap:6px;min-height:32px}
 .summary-tools button[hidden]{display:none}
 .summary-cards{display:grid;gap:16px}
 .summary-cards h2{margin-bottom:8px}
@@ -217,18 +221,20 @@ details[open] summary svg{transform:rotate(180deg)}
 .report-settings dd{margin:0;color:var(--muted)}
 .login{max-width:430px;margin:3vh auto;padding:32px;text-align:center}
 .login .brand{margin-inline:auto}
-.login .dish{max-width:290px;margin:24px auto}
+.login > .link{width:fit-content;margin:12px auto 0;min-height:32px}
+.login .dish{max-width:290px;margin:16px auto 24px}
+.login .tagline{font:italic 16px/1.5 Georgia,serif;color:var(--green);text-wrap:balance;margin-top:18px}
+.draft-title{display:flex;align-items:center;gap:10px}
 .login h1{font-size:23px}
 .login p{margin:12px 0}
 .login input{text-align:center;letter-spacing:4px}
 .login button{width:100%;margin-top:12px}
 #toast:not(:empty){position:fixed;bottom:10vh;left:50%;transform:translateX(-50%);padding:11px 20px;background:var(--ink);color:white;border-radius:14px;z-index:10;white-space:nowrap}
 @media(max-width:1150px){
- header .brand{font-size:21px}nav{gap:3px}nav a{gap:4px;font-size:13px}
- .nav-full{display:none}.nav-short{display:inline}
+ nav{gap:3px}nav a{gap:4px;font-size:13px}
 }
 @media(max-width:1000px){
- .wrap,main{width:94%}.brand{font-size:21px}nav a{padding-block:9px}.tools{gap:8px}
+ .wrap,main{width:94%}nav a{padding-block:9px}.tools{gap:8px}
  .card{padding:21px}.hero{min-height:224px;grid-template-columns:31% 33% 36%}
  .energy{padding:0 9%}.macros{padding:0 4% 0 8%}.big{font-size:48px}.dish{align-self:center}
  .split{gap:16px;grid-template-columns:1.3fr 1fr}.nutrient{grid-template-columns:27% 1fr 45%}
@@ -239,7 +245,7 @@ details[open] summary svg{transform:rotate(180deg)}
  .wrap{column-gap:8px}
 }
 @media(max-width:780px){
- .wrap,main{width:92%}.wrap{height:64px;display:flex}.brand{--fruit:33px}
+ .wrap,main{width:92%}.wrap{height:64px;display:flex}.brand{--mark:33px;--name:104px;--row:20px;height:35px}
  nav{position:fixed;bottom:0;left:0;right:0;background:#fffefa;z-index:3;padding:8px 4% max(9px,env(safe-area-inset-bottom));justify-content:space-around;border-top:1px solid var(--line)}
  nav a{flex:1;flex-direction:column;gap:3px;border-radius:12px;font-size:12px;padding:6px 4px;white-space:nowrap}
  nav{gap:2px;padding-inline:2%}

@@ -1,4 +1,4 @@
-# Reproduce Daily Nutritions
+# Reproduce Menumoir
 
 This guide describes the public, browser-only edition maintained by OpenDoers. It provides the original journal interface, a fictional journal, editable entries and targets, and sample nutrition summaries. You can reproduce it from the public source on its own.
 
@@ -7,9 +7,9 @@ This guide describes the public, browser-only edition maintained by OpenDoers. I
 Use Git, Node.js 24, Python 3.9 or later, and a modern browser. There are no runtime packages, API credentials, model downloads, external service charges, or build steps. The public demo displays prewritten estimates and makes no live AI requests. Its 18 presets have keyword matching only. Photos and portion sizes are not analyzed.
 
 ```sh
-git clone https://github.com/weopendoers/daily-nutritions.git
-cd daily-nutritions
-git checkout v0.3.0
+git clone https://github.com/weopendoers/menumoir.git
+cd menumoir
+git rev-parse HEAD
 node --test test/*.test.mjs
 python3 -m http.server 8080 --bind 127.0.0.1 --directory web
 ```
@@ -41,7 +41,7 @@ Verify each view in the browser after running the tests.
 1. **Overview** shows the three meals for today and **1,470 kcal** in recorded totals. Log an example manually or review the prewritten estimate before saving. The updated total reflects the saved values.
 2. **Food log** lists example meals across 90 dates, with 30 dates per page. Search for “lentil” and find the fictional soup.
 3. **Trends** draws the recorded days and supports a different metric and range.
-4. **Health summaries** shows sample reports and opens the summary archive.
+4. **Yummary** shows sample reports and opens the summary archive.
 5. **Goal** displays an example goal. Save a replacement and check it stays visible during the session. Reload and confirm it resets.
 
 Check desktop, a 390 px mobile viewport, keyboard navigation, modal focus, and the browser console. Confirm there are no AI, upload, or storage requests. The automated tests should all pass. Choose **Apple and peanut butter** from **Try a sample meal**. Analyze and save the preset to see **1,660 kcal** and **39 g of fiber** for today. Unknown descriptions should prompt you to pick a preset or enter a meal manually. Changing a fictional estimate has a predictable numeric result. The browser demo does not require reproducing model output.

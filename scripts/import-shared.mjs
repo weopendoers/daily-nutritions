@@ -62,14 +62,14 @@ function publicApp(app) {
   app = replace(app, "    if(!state&&'serviceWorker' in navigator)navigator.serviceWorker.register('/offline-worker.mjs',{type:'module'}).catch(()=>{})\n", "");
   app = replace(app, "    if(e.status===401)return login()\n", "");
   app = replace(app, '\n        <a class="link" href="/offline.html">Write a meal draft</a>', "");
-  app = replace(app, 'src="/brand.svg"', 'src="./shared/brand.svg"');
+  app = app.replaceAll('href="/icons.svg#', 'href="./shared/icons.svg#');
   app = replace(app, 'src="/opendoers.svg"', 'src="./shared/opendoers.svg"');
   app = app.replaceAll('src="/harvest.svg"', 'src="./shared/harvest.svg"');
   app = replace(app, "const minutes=state.goalBackupDelayMs/60000\n  ", "");
   app = replace(app, "Targets save automatically. GitHub backup runs ${minutes} minutes after your last change.", "Targets save automatically for this tab.");
   app = replace(app, '        <a class="link" href="/api/backup">${icon(\'Download\')} Download encrypted journal</a>\n', "");
   app = replaceSection(app, "info.textContent=savingTargets?", "    state.sync.message", "info.textContent=savingTargets?'Saving targets…':targetError?'':");
-  app = replace(app, "Codex writes summaries even with the website closed. The Mac keeps delayed summaries in the queue.", "Try the schedule settings here. The demo summaries are fictional and do not run in the background.");
+  app = replace(app, "Codex writes nutrition summaries even when the website is closed. The Mac keeps delayed summaries in the queue.", "Try the schedule settings here. The demo summaries are fictional and do not run in the background.");
   app = replace(app, "Analyze sends what you enter here to OpenAI through Codex. Review the estimate before saving.", "Analyze returns a fictional estimate in this demo. Text and photos stay in this tab.");
   app = replace(app, "These settings apply to future meal estimates on all your devices.", "These example settings stay in this tab.");
   app = replace(app, "Text draft saved on this device.", "Text draft saved in this tab.");
@@ -79,7 +79,7 @@ function publicApp(app) {
   app = replace(app, "  <label class=\"meal-description\">Meal description", "  <select aria-label=\"Try a sample meal\" style=\"max-width:100%\"><option value=\"\">Try a sample meal\u2026</option>${examples.map(item=>`<option value=\"${esc(item.notes)}\">${esc(item.name)}</option>`).join('')}</select>\n  <label class=\"meal-description\">Meal description");
   app = replace(app, "  const notes=form.elements.description", "  const notes=form.elements.description\n  const samples=form.querySelector('select')\n  samples.onchange=()=>{\n    if(!samples.value)return\n    notes.value=samples.value\n    samples.value=''\n    notes.dispatchEvent(new Event('input'))\n    notes.focus()\n  }");
   app = replace(app, "Describe the meal, add up to ${maxPhotos} photos, or do both. Analyze returns a fictional estimate in this demo. Text and photos stay in this tab.", "Try a sample or type a food. Analyze matches keywords to a fictional preset. Photos stay in this tab and are not analyzed.");
-  return app;
+  return app.replaceAll("Menumoir · ", "Menumoir demo · ");
 }
 
 const shared = new URL("../web/shared/", import.meta.url);
