@@ -31,7 +31,7 @@ test("the public front-end contains only named assets and no transport to the pr
   assert.deepEqual(readdirSync(shared).sort(), [
     "app.mjs", "brand.svg", "charts.mjs", "daily-review.mjs", "draft.mjs", "harvest.svg",
     "health-summaries.mjs", "icons.svg", "lucide-license.txt", "nutrient-guide.mjs",
-    "nutrients.mjs", "photo-limits.mjs", "style.css", "ui.mjs",
+    "nutrients.mjs", "opendoers.svg", "photo-limits.mjs", "style.css", "ui.mjs",
   ]);
   const html = readFileSync(new URL("index.html", web), "utf8");
   assert.match(html, /connect-src 'none'; form-action 'none'; worker-src 'none'/);
@@ -41,6 +41,8 @@ test("the public front-end contains only named assets and no transport to the pr
     assert.ok(js.includes(label));
   }
   assert.doesNotMatch(js, /fetch\(|localStorage|indexedDB|serviceWorker|\/api\//);
+  assert.match(js, /href="#daily"><img src="\.\/shared\/brand\.svg" alt="">Daily Nutritions<\/a>/);
+  assert.match(js, /href="https:\/\/weopendoers\.org\/" target="_blank" rel="noopener noreferrer"[^>]*><img src="\.\/shared\/opendoers\.svg"[^>]*>by OpenDoers<\/a>/);
 });
 
 test("90 days, three pages, matching presets and no fabricated fallback", async () => {

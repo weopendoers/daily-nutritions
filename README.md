@@ -13,4 +13,4 @@ Try the apple and peanut butter example to see how one snack changes the day’s
 - [User guide](docs/user-guide.md) covers each tab and a first walkthrough.
 - [Reproduction guide](docs/reproduce.md) covers exact setup, how to test the app, and what a coding agent needs to reproduce it.
 
-Maintained by [OpenDoers](https://weopendoers.org/). Code is available under the [MIT license](LICENSE). The Daily Nutritions mark and illustration in `web/shared/brand.svg` and `web/shared/harvest.svg` are included for this example and excluded from the code license. The [Lucide license](web/shared/lucide-license.txt) covers the icons.
+Maintained by [OpenDoers](https://weopendoers.org/). Code is available under the [MIT license](LICENSE). The Daily Nutritions mark, illustration and OpenDoers sprout in `web/shared/brand.svg`, `web/shared/harvest.svg` and `web/shared/opendoers.svg` are included for this example and excluded from the code license. The [Lucide license](web/shared/lucide-license.txt) covers the icons.

@@ -14,7 +14,9 @@ node --test test/*.test.mjs
 python3 -m http.server 8080 --bind 127.0.0.1 --directory web
 ```
 
-Open `http://127.0.0.1:8080/`. Serve the whole `web/` directory so module and SVG paths resolve. A copy can also be served under a URL subdirectory. The OpenDoers website copies these exact files and uses `demo.html` as the entry filename.
+Open `http://127.0.0.1:8080/`. Serve the whole `web/` directory so module and SVG paths resolve. A copy can also be served under a URL subdirectory. The OpenDoers website maintains its own bundle with `demo.html` as the entry filename.
+
+The tagged release above predates the standalone “by OpenDoers” credit. To check the credit, run the test and server commands in the checkout containing the change. Verify the fruit and title return to Overview and the separate credit opens OpenDoers in a new tab. The sprout loads from `./shared/opendoers.svg`.
 
 ## How it works
 
@@ -56,4 +58,4 @@ node --test test/*.test.mjs
 
 Use a committed SHA for routine releases. The explicit `--working-tree` option allows a reviewed UI snapshot before the private work has been committed. The importer reads only named frontend files and the icon license. It stops when any expected transport or privacy adaptation no longer matches. Review the imported text and final file list before committing. Keep the data directory, private Git history, backup branch, environment, and server settings outside this checkout.
 
-Tag the approved public version. Copy only its `web/` assets into the OpenDoers demo directory. Rename `index.html` to `demo.html`, update the case source and guide links to that exact commit, and repeat the website build and browser checks.
+Tag the approved public version. A hosted Demo update requires a separate website release. Review the website’s attribution and asset paths before updating its bundle. Preserve the hosted entry filename, update the case source and guide links to the approved commit, and repeat the website build and browser checks.

@@ -18,6 +18,7 @@ const files = [
   "icons.svg",
   "nutrient-guide.mjs",
   "nutrients.mjs",
+  "opendoers.svg",
   "photo-limits.mjs",
   "style.css",
   "ui.mjs",
@@ -62,6 +63,7 @@ function publicApp(app) {
   app = replace(app, "    if(e.status===401)return login()\n", "");
   app = replace(app, '\n        <a class="link" href="/offline.html">Write a meal draft</a>', "");
   app = replace(app, 'src="/brand.svg"', 'src="./shared/brand.svg"');
+  app = replace(app, 'src="/opendoers.svg"', 'src="./shared/opendoers.svg"');
   app = app.replaceAll('src="/harvest.svg"', 'src="./shared/harvest.svg"');
   app = replace(app, "const minutes=state.goalBackupDelayMs/60000\n  ", "");
   app = replace(app, "Targets save automatically. GitHub backup runs ${minutes} minutes after your last change.", "Targets save automatically for this tab.");

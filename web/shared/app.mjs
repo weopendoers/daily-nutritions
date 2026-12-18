@@ -7,7 +7,10 @@ import {openReports,quotaTiming,summaryCards} from './health-summaries.mjs'
 import {clearDraft,readDraft,writeDraft} from './draft.mjs'
 
 const main=$('main'), header=$('header'), dialog=$('dialog')
-const brand='<a class="brand" href="#daily"><img src="./shared/brand.svg" alt="">Daily Nutritions</a>'
+const brand=`<div class="brand">
+  <a href="#daily"><img src="./shared/brand.svg" alt="">Daily Nutritions</a>
+  <a class="credit" href="https://weopendoers.org/" target="_blank" rel="noopener noreferrer" aria-label="by OpenDoers (opens in a new tab)"><img src="./shared/opendoers.svg" width="16" height="11" alt="">by OpenDoers</a>
+</div>`
 let logEntries=[],logBefore=null,logSeq=0,logTimer
 let fromDate='',toDate=''
 let state,day=today(),range=7,metric='kcal',query='',page='daily',lastDay=day,seq=0,toastTimer,loading=0
